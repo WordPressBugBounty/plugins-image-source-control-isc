@@ -2,8 +2,8 @@
 Contributors: webzunft
 Tags: credits, captions, copyrights, attributions, image sources
 Requires at least: 6.9
-Tested up to: 7.1
-Stable tag: 3.15.0
+Tested up to: 7.2
+Stable tag: 3.16.0
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -196,6 +196,14 @@ See the _Instructions_ section [here](https://wordpress.org/plugins/image-source
 1. Mark AI-generated images with a label that indicates the image was created by artificial intelligence
 
 == Changelog ==
+
+= 3.16.0 =
+
+* Security: Prevent signed-in users who can edit posts, including Contributors, from changing credits for Media Library images they lack permission to edit
+* Improvement: Image credit edits in the block settings now save directly to the Media Library, with a confirmation when they are saved. Text fields save when you leave the field or close the settings. Saving a post or block widget preserves the credits stored in the Media Library.
+* Fix: Keep right-aligned caption overlays inside the image when they expand and position overlays correctly on scaled images
+* Fix: Display translated image credits in overlays and source lists when WPML translations share the same image URL
+* Improvement (Pro): Add German translations for save statuses in the block editor
 
 = 3.15.0 =
 

@@ -196,7 +196,7 @@ class ISC_Public extends \ISC\Image_Sources\Image_Sources {
 				// force the overlay caption into the bottom left corner for lightboxes introduced in WP 6.4; only applied to the positions that are currently broken
 				if ( in_array( $options['caption_position'], [ 'top-center', 'top-right', 'center' ], true ) ) {
 					?>
-					.wp-lightbox-overlay.active .isc-source-text { top: initial !important; left: initial !important; bottom: 0! important; }
+					.wp-lightbox-overlay.active .isc-source-text { top: initial !important; left: initial !important; right: auto !important; bottom: 0 !important; }
 					<?php
 				}
 				?>
@@ -323,7 +323,7 @@ class ISC_Public extends \ISC\Image_Sources\Image_Sources {
 
 			// if ID is still missing get the image by URL
 			if ( ! $id ) {
-				$id = ISC_Model::get_image_by_url( $_match['img_src'] );
+				$id = ISC_Model::get_display_image_by_url( $_match['img_src'] );
 				ISC_Log::log( sprintf( 'ID for source "%s": "%s"', $_match['img_src'], $id ) );
 			}
 
@@ -499,7 +499,12 @@ class ISC_Public extends \ISC\Image_Sources\Image_Sources {
 		if ( ! empty( $attachments ) && is_array( $attachments ) ) {
 			ISC_Log::log( sprintf( 'going through %d attachments', count( $attachments ) ) );
 			$atts = [];
-			foreach ( $attachments as $attachment_id => $attachment_array ) {
+			foreach ( array_keys( $attachments ) as $attachment_id ) {
+				$attachment_id = ISC_Model::get_display_attachment_id( (int) $attachment_id );
+				if ( isset( $atts[ $attachment_id ] ) ) {
+					continue;
+				}
+
 				$image_uses_standard_source = Standard_Source::use_standard_source( $attachment_id );
 				$source                     = ISC\Image_Sources\Image_Sources::sanitize_source_html( self::get_image_source_text_raw( $attachment_id ) );
 
@@ -642,7 +647,7 @@ class ISC_Public extends \ISC\Image_Sources\Image_Sources {
 	 */
 	public function get_source_by_url( $url ) {
 		// get the id by the image source
-		$id = ISC_Model::get_image_by_url( $url );
+		$id = ISC_Model::get_display_image_by_url( $url );
 
 		_deprecated_function( __METHOD__, '1.9.0' );
 

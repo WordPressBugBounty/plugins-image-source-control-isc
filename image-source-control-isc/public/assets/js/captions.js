@@ -114,10 +114,16 @@ function isc_update_caption_position( el ) {
 		return;
 	}
 
+	const pos = isc_front_data.caption_position;
+	const anchor_right = pos === 'top-right' || pos === 'bottom-right';
+
 	// reset any previously set positioning to get natural dimensions
 	caption.style.position = 'absolute';
 	caption.style.left = '0';
 	caption.style.top = '0';
+	if ( anchor_right ) {
+		caption.style.right = 'auto';
+	}
 
 	let att = el.querySelector( 'img' );
 	let is_fallback = false;
@@ -149,7 +155,6 @@ function isc_update_caption_position( el ) {
 	// caption vertical margin
 	const tmt = ISC_CAPTION_VERTICAL_MARGIN;
 
-	const pos = isc_front_data.caption_position;
 	let posl  = 0;
 	let post  = 0;
 	switch (pos) {
@@ -182,7 +187,13 @@ function isc_update_caption_position( el ) {
 			post = t + attpt + attmt - tmt - th + atth;
 			break;
 	}
-	caption.style.left   = posl + 'px';
+	if ( anchor_right && caption.offsetParent ) {
+		// Keep the right edge fixed when the caption expands.
+		caption.style.right = ( caption.offsetParent.clientWidth - posl - tw ) + 'px';
+		caption.style.left = 'auto';
+	} else {
+		caption.style.left = posl + 'px';
+	}
 	caption.style.top    = post + 'px';
 	caption.style.zIndex = ISC_Z_INDEX;
 }
@@ -197,8 +208,8 @@ function ISCouterWidth(el) {
 	el.style.width = 'auto';
 	let style = getComputedStyle(el);
 
-	// Get the natural width of the content
-	const naturalWidth = el.getBoundingClientRect().width;
+	// Get the layout width without CSS transformations.
+	const naturalWidth = el.offsetWidth;
 	const margins = parseInt(style.marginLeft) + parseInt(style.marginRight);
 
 	// Store this width as a data attribute to maintain consistency

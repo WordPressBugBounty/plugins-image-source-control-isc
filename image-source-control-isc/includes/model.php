@@ -396,7 +396,7 @@ class ISC_Model {
 						$url = $node->attributes->getNamedItem( 'src' )->textContent;
 						ISC_Log::log( sprintf( 'found src "%s"', $url ) );
 						// get ID of images by url
-						$id = self::get_image_by_url( $url );
+						$id = self::get_display_image_by_url( $url );
 						if ( $id ) {
 							$srcs[ $id ] = $url;
 						}
@@ -414,6 +414,30 @@ class ISC_Model {
 		 * @param string $content any HTML document
 		 */
 		return apply_filters( 'isc_filter_image_ids_from_content', $srcs, $content );
+	}
+
+	/**
+	 * Resolve the attachment ID to use in the frontend.
+	 *
+	 * @param int|null $attachment_id Attachment ID, or an empty lookup result.
+	 * @return int|null Attachment ID to display.
+	 */
+	public static function get_display_attachment_id( ?int $attachment_id ): ?int {
+		if ( ! $attachment_id ) {
+			return $attachment_id;
+		}
+
+		return (int) apply_filters( 'wpml_object_id', $attachment_id, 'attachment', true ) ?: $attachment_id;
+	}
+
+	/**
+	 * Get an attachment ID by URL for display and indexing.
+	 *
+	 * @param string $url Image URL.
+	 * @return int|null Attachment ID, or an empty lookup result.
+	 */
+	public static function get_display_image_by_url( string $url ): ?int {
+		return self::get_display_attachment_id( self::get_image_by_url( $url ) );
 	}
 
 	/**
